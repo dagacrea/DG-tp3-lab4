@@ -1,0 +1,57 @@
+@url=http://localhost:3000
+
+
+
+
+
+### login
+# @name login
+
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "username":"pepe12",
+    "password":"hola1234"
+}
+
+###
+@token = {{login.response.body.token}}
+
+
+
+### Consultar usuarios
+GET {{url}}/usuarios
+Authorization: Bearer {{token}}
+
+### Consultar por un usuario
+GET {{url}}/usuarios/4
+
+### Consultar por roles de usuario
+GET {{url}}/usuarios/1/roles
+
+### crear usuario
+POST {{url}}/usuarios
+Content-Type: application/json
+
+{
+    "username":"pepe12",
+    "nombre":"Jose",
+    "apellido":"algo",
+    "password":"hola1234"
+}
+
+
+
+
+
+### Asignar rol a usuario
+POST {{url}}/usuarios/3/roles
+Content-Type: application/json
+
+{
+    "rolId": 4
+}
+
+### Quitar rol a usuario
+DELETE {{url}}/usuarios/3/roles3

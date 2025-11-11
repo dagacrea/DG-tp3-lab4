@@ -1,0 +1,39 @@
+@url=http://localhost:3000
+
+
+
+
+
+
+### Consultar alumnos
+GET {{url}}/alumnos
+
+
+### Consultar por un alumno
+GET {{url}}/alumnos/1
+
+### Consultar por materias de alumno
+GET {{url}}/alumnos/1/materias
+
+### crear alumno
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+    
+    "nombre":"damer",
+    "apellido":"jefry"
+    
+}
+
+### cambiar nombre o apellido  a alumno
+PUT {{url}}/alumnos/5
+Content-Type: application/json
+
+{
+    "nombre": "juan",
+    "apellido":"perez"
+}
+
+### Quitar  a alumno
+DELETE {{url}}/alumnos/4

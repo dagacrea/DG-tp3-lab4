@@ -1,0 +1,31 @@
+@url=http://localhost:3000
+
+### Consultar usuarios-roles
+GET {{url}}/cursado
+
+### Consultar usuarios-roles
+GET {{url}}/materia/1/alumno/2
+
+### agregar o modificar notas de alumno ya inscripto
+PUT {{url}}/cursado/alumno/2/materia/3
+Content-Type: application/json
+
+{
+    
+    "nota1": 2,
+    "nota2": 6 ,
+    "nota3": 10
+}
+
+### agregar cursado de alumno
+POST {{url}}/cursado/alumno/1
+Content-Type: application/json
+
+{
+    "materia":"lengua",
+    "nota1": 2,
+    "nota2": 6 ,
+    "nota3": 10
+
+    
+}

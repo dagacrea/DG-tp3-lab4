@@ -1,0 +1,33 @@
+@url=http://localhost:3000
+
+
+### Consultar materias
+GET {{url}}/materias
+
+
+### Consultar por un materia
+GET {{url}}/materias/9
+
+### Consultar por roles de materia
+GET {{url}}/materias/1/
+
+### crear materia
+POST {{url}}/materias
+Content-Type: application/json
+
+{
+    
+    "nombre":"quimica"
+    
+}
+
+### cambiar nombre   a materia
+PUT {{url}}/materias/9
+Content-Type: application/json
+
+{
+    "nombre": "algebra"
+}
+
+### Quitar  a materia
+DELETE {{url}}/materias/4

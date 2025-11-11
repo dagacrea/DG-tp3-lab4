@@ -1,0 +1,21 @@
+@url=http://localhost:3000
+
+
+
+### crear usuario
+# @name login
+
+POST {{url}}/auth/login
+Content-Type: application/json
+
+{
+    "username":"pepe12",
+    "password":"hola1234"
+}
+
+###
+@token = {{login.response.body.token}}
+
+
+
+
