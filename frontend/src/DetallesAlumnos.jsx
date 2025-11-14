@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { useAuth } from "./auth.jsx";
-import { useParams, useNavigate } from "react-router-dom";
+import { useAuth } from "./Auth.jsx";
+import { useParams, useNavigate, Link } from "react-router-dom";
 
 export const DetallesAlumnos = () => {
   const { fetchAuth } = useAuth();
@@ -13,7 +13,6 @@ export const DetallesAlumnos = () => {
 
   // Consultar a la API detalles del alumno
   const fetchAlumno = useCallback(async () => {
-    // Validar que existe el ID
     if (!id) {
       setError("ID de alumno no válido");
       setLoading(false);
@@ -24,17 +23,17 @@ export const DetallesAlumnos = () => {
       setLoading(true);
       setError(null);
       
-      const response = await fetchAuth(`http://localhost:3000/alumnos/${id}`);
+      const response = await fetchAuth(`http://localhost:3000/alumnos/${id}/materias`);
       const data = await response.json();
 
       if (!response.ok || !data.success) {
         throw new Error(data.message || data.error || "Error al cargar alumno");
       }
-      
+
       setAlumno(data.data);
     } catch (err) {
       console.error("Error al consultar alumno:", err);
-      setError(err.message || "Error al cargar los datos del alumnoo");
+      setError(err.message || "Error al cargar los datos del alumno");
     } finally {
       setLoading(false);
     }
@@ -46,17 +45,13 @@ export const DetallesAlumnos = () => {
 
   // Estado de carga
   if (loading) {
-    return (
-      <div className="loading">
-        <p>Cargando datos del alumno...</p>
-      </div>
-    );
+    return <p>Cargando datos del alumno...</p>;
   }
 
   // Estado de error
   if (error) {
     return (
-      <div className="error">
+      <div>
         <h2>Error</h2>
         <p>{error}</p>
         <button onClick={fetchAlumno}>Reintentar</button>
@@ -65,28 +60,42 @@ export const DetallesAlumnos = () => {
     );
   }
 
-  // No debería pasar, pero por seguridad
-  if (!alumno) {
+  if (!alumno || alumno.length === 0) {
     return (
-      <div className="error">
+      <div>
         <p>No se encontraron datos del alumno</p>
         <button onClick={() => navigate(-1)}>Volver</button>
       </div>
     );
   }
 
+  const { nombre_alumno, apellido } = alumno[0] || {};
+console.log(alumno.id_materia,id)
   return (
     <article>
-      <h2>Detalles de alumno</h2>
-      <div className="alumno-detalles">
-    
-        <p>
-          <strong>Apellido:</strong> {alumno.apellido}
-        </p>
-        <p>
-          <strong>Nombre:</strong> {alumno.nombre}
-        </p>
-      </div>
+      <h2>Materias inscriptas de {nombre_alumno} {apellido}</h2>
+
+      <table border="1" cellPadding="8">
+        <thead>
+          <tr>
+            <th>Materia</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {alumno.map((a) => (
+            <tr key={a.id_materia}>
+              <td>{a.nombre_materia}</td>
+              <td>
+                <Link to={`/cursado/materia/${a.id_materia}/alumno/${id}`}>
+                  Ver notas
+                </Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
       <button onClick={() => navigate(-1)}>Volver</button>
     </article>
   );

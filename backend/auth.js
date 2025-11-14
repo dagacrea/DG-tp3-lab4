@@ -52,6 +52,8 @@ router.post(
         .json({ success: false, error: "Usuario inválido" });
     }
 
+
+    const usuario=rows[0]
     // Verificar la contraseña
     const hashedPassword = rows[0].password_hash;
 
@@ -63,14 +65,31 @@ router.post(
         .json({ success: false, error: "Contraseña inválido" });
     }
 
+let roles=[]
+
+if (typeof usuario.roles==="string"){
+  roles=usuario.roles.split(",").map((r)=>r.trim())}
+
+
     // Generar jwt
-    const payload = { userId: rows[0].id, otra: "cosa", rol: "admin" };
+    const payload = {
+       Id: usuario.id,
+      username:usuario.username,
+      roles:usuario.roles, };
+
+
+
     const token = jwt.sign(payload, process.env.JWT_SECRET, {
-      expiresIn: "2h",
+      expiresIn: "4h",
     });
 
     // Devolver jwt
-    res.json({ success: true, token });
+    res.json({ 
+      success: true, 
+      token ,
+      username:usuario.username,
+      roles:usuario.roles
+    });
   }
 );
 

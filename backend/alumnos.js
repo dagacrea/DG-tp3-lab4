@@ -27,32 +27,101 @@ router.get("/:id", validarId, verificarValidaciones, async (req, res) => {
   if (rows.length === 0) {
     return res
       .status(404)
-      .json({ success: false, message: "alumno no encontrado" });
+      .json({ success: false, message: "el alumno no esta inscripto en alguna materia" });
   }
 
   res.json({ success: true, data: rows[0] });
 });
+// ver materias todas la materias de un  alumno
+router.get("/:id/materias", validarId, verificarValidaciones, async (req, res) => {
+  const id = Number(req.params.id);
+  const [rows] = await db.execute(
+    "SELECT \
+        a.nombre AS nombre_alumno, \
+        a.apellido, \
+        m.nombre AS nombre_materia, \
+        m.id_materia \
+    FROM alumnos a \
+    JOIN cursado cu ON a.id_alumno = cu.id_alumno \
+    JOIN materias m ON cu.id_materia = m.id_materia \
+    WHERE a.id_alumno = ? \
+    ORDER BY m.nombre",
+    [id]
+  );
+
+  if (rows.length === 0) {
+    return res
+      .status(404)
+      .json({ success: false, message: "alumno no esta cursando las materias" });
+  }
+
+  res.json({ success: true, data: rows });
+});
+
 
 // CREAR ALUMNO
+
+
 router.post(
   "/",
-  body("nombre").isAlpha("es-ES").isLength({ max: 20 }),
-  body("apellido").isAlpha("es-ES").isLength({ max: 20 }),
+  
+  body("nombre")
+    .trim()
+    .isAlpha("es-ES")
+    .withMessage("El nombre solo puede contener letras")
+    .isLength({ min: 2, max: 20 })
+    .withMessage("El nombre debe tener entre 2 y 20 caracteres"),
+  body("apellido")
+    .trim()
+    .isAlpha("es-ES")
+    .withMessage("El apellido solo puede contener letras")
+    .isLength({ min: 2, max: 20 })
+    .withMessage("El apellido debe tener entre 2 y 20 caracteres"),
   verificarValidaciones,
+
   async (req, res) => {
     const { nombre, apellido } = req.body;
 
-    const [result] = await db.execute(
-      "INSERT INTO alumnos (nombre, apellido) VALUES(?,?)",
-      [nombre, apellido]
-    );
+    try {
+      const nombreNormalizado = nombre.trim().toLowerCase();
+      const apellidoNormalizado = apellido.trim().toLowerCase();
 
-    res.status(201).json({
-      success: true,
-      data: { id: result.insertId, nombre, apellido },
-    });
+      const [existe] = await db.execute(
+        "SELECT id_alumno FROM alumnos WHERE LOWER(nombre) = ? AND LOWER(apellido) = ?",
+        [nombreNormalizado, apellidoNormalizado]
+      );
+
+      if (existe.length > 0) {
+        return res.status(400).json({
+          success: false,
+          message: "El alumno ya existe en el sistema",
+        });
+      }
+
+      const [result] = await db.execute(
+        "INSERT INTO alumnos (nombre, apellido) VALUES (?, ?)",
+        [nombre.trim(), apellido.trim()]
+      );
+
+      res.status(201).json({
+        success: true,
+        data: {
+          id_alumno: result.insertId,
+          nombre: nombre.trim(),
+          apellido: apellido.trim(),
+        },
+        message: "Alumno registrado correctamente",
+      });
+    } catch (error) {
+      console.error("Error al crear alumno:", error);
+      res.status(500).json({
+        success: false,
+        message: "Error interno del servidor",
+      });
+    }
   }
 );
+
 
 // MODIFICAR ALUMNO
 router.put(

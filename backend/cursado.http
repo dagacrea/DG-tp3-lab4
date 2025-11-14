@@ -3,11 +3,11 @@
 ### Consultar usuarios-roles
 GET {{url}}/cursado
 
-### Consultar usuarios-roles
-GET {{url}}/materia/1/alumno/2
+### Consultar notas de alumno en una materia especifica
+GET {{url}}/cursado/materia/1/alumno/2
 
 ### agregar o modificar notas de alumno ya inscripto
-PUT {{url}}/cursado/alumno/2/materia/3
+PUT {{url}}/cursado/materia/1/alumno/2
 Content-Type: application/json
 
 {

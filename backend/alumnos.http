@@ -13,7 +13,7 @@ GET {{url}}/alumnos
 GET {{url}}/alumnos/1
 
 ### Consultar por materias de alumno
-GET {{url}}/alumnos/1/materias
+GET {{url}}/alumnos/5/materias
 
 ### crear alumno
 POST {{url}}/alumnos

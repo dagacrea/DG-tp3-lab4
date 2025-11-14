@@ -1,5 +1,5 @@
 import express from "express";
-import { verificarValidaciones, validarNotas } from "./validaciones.js";
+import { verificarValidaciones, validarNotas, validarId} from "./validaciones.js";
 import { param } from "express-validator";
 import { db } from "./db.js";
 
@@ -80,7 +80,7 @@ const [materiaSql]=await db.execute("SELECT * FROM materias WHERE nombre=?",[mat
 
 
     }
-router.put("/alumno/:alumnoId/materia/:materiaId",  validarMateriaId,
+router.put("/materia/:materiaId/alumno/:alumnoId",  validarMateriaId,
   validarAlumnoId,
   validarNotas,
   verificarValidaciones,
@@ -114,20 +114,14 @@ router.put("/alumno/:alumnoId/materia/:materiaId",  validarMateriaId,
   res.json({ success: true,data:result[0] });
 }
 
+router.delete("/materia/:materiaId/alumno/:alumnoId",validarAlumnoId,validarMateriaId,verificarValidaciones, async (req, res) => {
 
+  const alumnoId=Number(req.params.alumnoId)
+  const materiaId=Number(req.params.materiaId)
+let sql=" DELETE FROM cursado WHERE id_alumno=? AND id_materia=?"
+await db.execute(sql, [alumnoId,materiaId])
+res.json({success:true})
 
-
-
-
-
-
-
-router.put("/roles/:rolId/usuarios/:usuarioId", (req, res) => {});
-
-router.delete("/usuarios/:usuarioId", (req, res) => {});
-router.delete("/roles/:rolId", (req, res) => {});
-
-router.delete("/usuarios/:ususarioId/roles/:rolId", (req, res) => {});
-router.delete("/roles/:rolId/usuarios/:usuarioId", (req, res) => {});
+});
 
 export default router;

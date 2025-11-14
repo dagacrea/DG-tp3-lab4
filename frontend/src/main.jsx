@@ -4,14 +4,16 @@ import { createRoot } from "react-dom/client";
 //import "./index.css";
 import { Layout } from "./Layout.jsx";
 import { Home } from "./home.jsx"
-import { AuthPage, AuthProvider } from "./auth.jsx";
+import { AuthPage, AuthProvider } from "./Auth.jsx";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Usuarios } from "./usuarios.jsx";
+//import { Usuarios } from "./usuarios.jsx";
 import { DetallesAlumnos } from "./DetallesAlumnos.jsx";
-//import { CrearAlumno } from "./CrearAlumno.jsx";
-//import { ModificarUsuario } from "./ModificarUsuario.jsx";
+import { CrearAlumno } from "./CrearAlumno.jsx";
+import { ModificarAlumno } from "./ModificarAlumno.jsx"
 import { Alumnos } from "./alumnos.jsx";
-
+import { Materias } from "./materias.jsx";
+import { DetallesNotas } from "./DetallesNotas.jsx";
+import { EditarNotas } from "./EditarNotas.jsx";
 
 
 createRoot(document.getElementById("root")).render(
@@ -22,10 +24,10 @@ createRoot(document.getElementById("root")).render(
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
             <Route
-              path="usuarios"
+              path="materias"
               element={
                 <AuthPage>
-                  <Usuarios />
+                  <Materias />
                 </AuthPage>
               }
             />
@@ -37,22 +39,36 @@ createRoot(document.getElementById("root")).render(
                 </AuthPage>
               }
             />
-            /{/*<Route
-              path="usuarios/:id/modificar"
+            <Route
+              path="cursado/materia/:materiaId/alumno/:alumnoId"
+              element={
+              <DetallesNotas />} />
+
+            <Route
+              path="alumnos/:id/modificar"
               element={
                 <AuthPage>
-                  <ModificarUsuario />
+                  <ModificarAlumno />
                 </AuthPage>
               }
             />
-            <Route
+              <Route
               path="alumnos/crear"
               element={
                 <AuthPage>
                   <CrearAlumno/>
                 </AuthPage>
               }
-            />*/}
+            />
+
+               <Route
+              path="cursado/materia/:materiaId/alumno/:alumnoId/editar"
+              element={
+                <AuthPage>
+                  <EditarNotas/>
+                </AuthPage>
+              }
+            />
             <Route
               path="alumnos"
               element={

@@ -1,4 +1,4 @@
-import { useAuth } from "./auth.jsx";
+import { useAuth } from "./Auth.jsx";
 
 export const Roles = () => {
   const { roles } = useAuth();

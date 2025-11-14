@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { AuthRol, useAuth } from "./auth.jsx";
+import { AuthRol, useAuth } from "./Auth.jsx";
 
 import { Link } from "react-router-dom";
 
@@ -25,16 +25,16 @@ export function Alumnos() {
   }, [fetchAlumnos]);
 
   const handleQuitar = async (id) => {
-    // Preguntar si quiere quitar el usuario
-    if (window.confirm("¿Desea quitar el usuario?")) {
-      // Pedir a la api que quite el usuario
+    // Preguntar si quiere quitar el alumno
+    if (window.confirm("¿Desea quitar el alumno?")) {
+      // Pedir a la api que quite el alumno
       const response = await fetchAuth(`http://localhost:3000/alumnos/${id}`, {
         method: "DELETE",
       });
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        return window.alert("Error al quitar usuario");
+        return window.alert("Error al quitar alumno");
       }
 
       await fetchAlumnos();
@@ -50,7 +50,6 @@ export function Alumnos() {
       <table>
         <thead>
           <tr>
-            <th>ID</th>
             <th>Apellido</th>
             <th>Nombre</th>
           </tr>
@@ -58,7 +57,6 @@ export function Alumnos() {
         <tbody>
           {alumnos.map((u) => (
             <tr key={u.id_alumno}>
-              <td>{u.id_alumno}</td>
               <td>{u.apellido}</td>
               <td>{u.nombre}</td>
               <td>

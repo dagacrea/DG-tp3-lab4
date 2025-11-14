@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAuth } from "./auth";
+import { useAuth } from "./Auth";
 
 export const Ingresar = () => {
   const { error, login } = useAuth();

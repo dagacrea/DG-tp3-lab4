@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { AuthRol, useAuth } from "./auth.jsx";
+import { AuthRol, useAuth } from "./Auth.jsx";
 
 import { Link } from "react-router-dom";
 

@@ -1,5 +1,5 @@
 import { Outlet, Link } from "react-router-dom";
-import { useAuth } from "./auth.jsx";
+import { useAuth } from "./Auth.jsx";
 import { Ingresar } from "./Ingresar.jsx";
 
 export const Layout = () => {
@@ -12,8 +12,12 @@ export const Layout = () => {
           <li>
             <Link to="/">Home</Link>
           </li>
+           <li>
+            <Link to="/cursado">Cursado</Link>
+          </li>
+         
           <li>
-            <Link to="/usuarios">Usuarios</Link>
+            <Link to="/materias">Materias</Link>
           </li>
           <li>
             <Link to="/alumnos">Alumnos</Link>
