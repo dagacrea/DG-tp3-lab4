@@ -54,7 +54,10 @@ export const AuthProvider = ({ children }) => {
 
     return fetch(url, {
       ...options,
-      headers: { ...options.headers, Authorization: `Bearer ${token}` },
+      headers: {"Content-Type":"application/json",
+         ...(options.headers ||{}),
+          Authorization: `Bearer ${token}` },
+      
     });
   };
 

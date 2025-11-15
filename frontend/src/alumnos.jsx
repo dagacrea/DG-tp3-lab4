@@ -8,6 +8,8 @@ export function Alumnos() {
 
   const [alumnos, setAlumnos] = useState([]);
 
+
+
   const fetchAlumnos = useCallback(async () => {
     const response = await fetchAuth("http://localhost:3000/alumnos");
     const data = await response.json();

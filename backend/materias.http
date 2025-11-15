@@ -6,10 +6,8 @@ GET {{url}}/materias
 
 
 ### Consultar por un materia
-GET {{url}}/materias/9
+GET {{url}}/materias/1/alumnos
 
-### Consultar por roles de materia
-GET {{url}}/materias/1/
 
 ### crear materia
 POST {{url}}/materias

@@ -27,10 +27,10 @@ router.get("/:id", validarId, verificarValidaciones, async (req, res) => {
   if (rows.length === 0) {
     return res
       .status(404)
-      .json({ success: false, message: "el alumno no esta inscripto en alguna materia" });
+      .json({ success: false, message: "el alumno no exites, cree alumno" });
   }
 
-  res.json({ success: true, data: rows[0] });
+  res.json({ success: true, data: rows });
 });
 // ver materias todas la materias de un  alumno
 router.get("/:id/materias", validarId, verificarValidaciones, async (req, res) => {
@@ -52,11 +52,49 @@ router.get("/:id/materias", validarId, verificarValidaciones, async (req, res) =
   if (rows.length === 0) {
     return res
       .status(404)
-      .json({ success: false, message: "alumno no esta cursando las materias" });
+      .json({ success: false, message: "alumno no esta cursando  materias" });
   }
 
   res.json({ success: true, data: rows });
 });
+
+
+// Buscar alumno
+router.get("/alumnos", async (req, res) => {
+  try {
+    const buscar = req.query.buscar || "";
+
+    let query = `
+      SELECT id, nombre, apellido
+      FROM alumnos
+    `;
+
+    let params = [];
+
+    if (buscar.trim() !== "") {
+      query += `
+        WHERE nombre LIKE ? OR apellido LIKE ?
+      `;
+      params.push(`%${buscar}%`, `%${buscar}%`);
+    }
+
+    const [rows] = await db.execute(query, params);
+
+    return res.json({
+      success: true,
+      data: rows,
+    });
+
+  } catch (error) {
+    console.error("Error al obtener alumnos:", error);
+    return res.status(500).json({
+      success: false,
+      error: "Error al consultar alumnos",
+    });
+  }
+});
+
+
 
 
 // CREAR ALUMNO

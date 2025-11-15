@@ -40,8 +40,8 @@ export function Materias() {
       await fetchMaterias();
     }
   };
-const { roles } = useAuth();
-console.log("ROLES DEL USUARIO:", roles);
+
+
 
 
   
@@ -65,10 +65,11 @@ console.log("ROLES DEL USUARIO:", roles);
               <td>{m.nombre}</td>
               <td>
                 <div>
-                  <Link role="button" to={`/materias/${m.id_materia}`}>
-                    Ver
+                  <Link role="button" to={`/materias/${m.id_materia}/alumnos`}>
+                    Ver materias inscriptos 
                   </Link>
-                  <Link role="button" to={`/alumnos/${m.id_materia}/modificar`}>
+                  <p></p>
+                  <Link role="button" to={`/materias/${m.id_materia}/modificar`}>
                     Modificar
                   </Link>
                   <AuthRol rol="admin">

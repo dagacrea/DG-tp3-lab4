@@ -18,10 +18,12 @@ Content-Type: application/json
 }
 
 ### agregar cursado de alumno
-POST {{url}}/cursado/alumno/1
+POST {{url}}/cursado
 Content-Type: application/json
 
 {
+    "nombre":"jose",
+    "apellido":"algo",
     "materia":"lengua",
     "nota1": 2,
     "nota2": 6 ,

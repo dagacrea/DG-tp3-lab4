@@ -76,11 +76,7 @@ export const DetallesMateria = () => {
     );
   }
 
-  const calcularPromedioGeneral = () => {
-    if (materia.alumnos.length === 0) return 0;
-    const suma = materia.alumnos.reduce((acc, alumno) => acc + Number(alumno.promedio), 0);
-    return (suma / materia.alumnos.length).toFixed(2);
-  };
+  
 
   return (
     <article>
@@ -92,7 +88,7 @@ export const DetallesMateria = () => {
         {materia.alumnos.length > 0 && (
           <p>
             <strong>Promedio General de la Materia:</strong>{" "}
-            <mark>{calcularPromedioGeneral()}</mark>
+           
           </p>
         )}
       </header>
@@ -113,7 +109,7 @@ export const DetallesMateria = () => {
                 <th>Nota 2</th>
                 <th>Nota 3</th>
                 <th>Promedio</th>
-                <th>Acciones</th>
+
               </tr>
             </thead>
             <tbody>

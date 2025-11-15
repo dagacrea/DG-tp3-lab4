@@ -14,6 +14,13 @@ import { Alumnos } from "./alumnos.jsx";
 import { Materias } from "./materias.jsx";
 import { DetallesNotas } from "./DetallesNotas.jsx";
 import { EditarNotas } from "./EditarNotas.jsx";
+import { DetallesMateria } from "./DetallesMateria.jsx";
+import { CrearMateria } from "./CrearMateria.jsx";
+import { ModificarMateria} from "./ModificarMateria.jsx"
+import { Cursado} from "./Cursado.jsx"
+import { CrearCursado } from "./CrearCursado.jsx";
+
+
 
 
 createRoot(document.getElementById("root")).render(
@@ -28,6 +35,31 @@ createRoot(document.getElementById("root")).render(
               element={
                 <AuthPage>
                   <Materias />
+                </AuthPage>
+              }
+            />
+
+             <Route
+              path="materias/:id/modificar"
+              element={
+                <AuthPage>
+                  <ModificarMateria />
+                </AuthPage>
+              }
+            />
+            <Route
+              path="materias/crear"
+              element={
+                <AuthPage>
+                  <CrearMateria />
+                </AuthPage>
+              }
+            />
+            <Route
+              path="materias/:id/alumnos"
+              element={
+                <AuthPage>
+                  <DetallesMateria />
                 </AuthPage>
               }
             />
@@ -74,6 +106,22 @@ createRoot(document.getElementById("root")).render(
               element={
                 <AuthPage>
                   <Alumnos />
+                </AuthPage>
+              }
+            />
+            <Route
+              path="cursado"
+              element={
+                <AuthPage>
+                  <Cursado />
+                </AuthPage>
+              }
+            />
+             <Route
+              path="cursado/crear"
+              element={
+                <AuthPage>
+                  <CrearCursado />
                 </AuthPage>
               }
             />

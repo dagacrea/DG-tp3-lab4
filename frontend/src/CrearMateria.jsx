@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAuth } from "./auth";
+import { useAuth } from "./Auth";
 import { useNavigate } from "react-router-dom";
 
 export const CrearMateria = () => {

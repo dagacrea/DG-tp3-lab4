@@ -10,7 +10,7 @@ GET {{url}}/alumnos
 
 
 ### Consultar por un alumno
-GET {{url}}/alumnos/1
+GET {{url}}/alumnos/6
 
 ### Consultar por materias de alumno
 GET {{url}}/alumnos/5/materias
