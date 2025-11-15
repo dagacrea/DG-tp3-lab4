@@ -20,12 +20,49 @@ export function authConfig() {
   passport.use(
     new Strategy(jwtOptions, async (payload, next) => {
       // Si llegamos a este punto es porque el token es valido
-      console.log("token valido")
       // Si hace falta realizar algun paso extra antes de llamar al handler de la API
       next(null, payload);
     })
   );
 }
+
+export function verificarAutenticacion(rolRequerido) {
+  return (req, res, next) => {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader) {
+      return res.status(401).json({ success: false, message: "No autorizado" });
+    }
+
+    const token = authHeader.split(" ")[1];
+
+    try {
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+      if (rolRequerido && decoded.rol !== rolRequerido) {
+        return res.status(403).json({ success: false, message: "No tiene permisos" });
+      }
+
+      req.user = decoded;
+      next();
+    } catch (err) {
+      return res.status(401).json({ success: false, message: "Token inválido" });
+    }
+  };
+}
+
+
+export const verificarAutorizacion = (rol) => {
+  return (req, res, next) => {
+    const roles = req.user.roles;
+    if (!roles.includes(rol)) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Usuario no autorizado" });
+    }
+    next();
+  };
+};
 
 router.post(
   "/login",
@@ -42,54 +79,49 @@ router.post(
     const { username, password } = req.body;
 
     // Consultar por el usuario a la base de datos
-    const [rows] = await db.execute("SELECT * FROM usuarios WHERE username=?", [
-      username,
-    ]);
+    const [usuarios] = await db.execute(
+      "SELECT * FROM usuarios WHERE username=?",
+      [username]
+    );
 
-    if (rows.length === 0) {
-      return res
-        .status(400)
-        .json({ success: false, error: "Usuario inválido" });
-    }
+    // Verificar si el usuario existe
+if (usuarios.length === 0) {
+  return res
+    .status(404)
+    .json({ success: false, error: "Usuario no encontrado" });
+}
 
+// Verificar contraseña
+const passwordComparada = await bcrypt.compare(password, usuarios[0].password_hash);
 
-    const usuario=rows[0]
-    // Verificar la contraseña
-    const hashedPassword = rows[0].password_hash;
+if (!passwordComparada) {
+  return res
+    .status(400)
+    .json({ success: false, error: "Contraseña inválida" });
+}
 
-    const passwordComparada = await bcrypt.compare(password, hashedPassword);
+// Obtener rol directo de la tabla usuarios
+const rolUsuario = usuarios[0].rol;
 
-    if (!passwordComparada) {
-      return res
-        .status(400)
-        .json({ success: false, error: "Contraseña inválido" });
-    }
+// Crear el token
+const payload = { userId: usuarios[0].id_usuarios, rol: usuarios[0].roles };
 
-let roles=[]
+const token = jwt.sign(payload, process.env.JWT_SECRET, {
+  expiresIn: "4h",
+});
 
-if (typeof usuario.roles==="string"){
-  roles=usuario.roles.split(",").map((r)=>r.trim())}
+// Respuesta final
+res.json({
+  success: true,
+  token,
+  usuario: {
+    id: usuarios[0].id_usuarios,
+    nombre: usuarios[0].nombre,
 
+    rol: usuarios[0].roles
 
-    // Generar jwt
-    const payload = {
-       Id: usuario.id,
-      username:usuario.username,
-      roles:usuario.roles, };
-
-
-
-    const token = jwt.sign(payload, process.env.JWT_SECRET, {
-      expiresIn: "4h",
-    });
-
-    // Devolver jwt
-    res.json({ 
-      success: true, 
-      token ,
-      username:usuario.username,
-      roles:usuario.roles
-    });
+  }
+});
   }
 );
 

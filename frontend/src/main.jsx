@@ -6,7 +6,8 @@ import { Layout } from "./Layout.jsx";
 import { Home } from "./home.jsx"
 import { AuthPage, AuthProvider } from "./Auth.jsx";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-//import { Usuarios } from "./usuarios.jsx";
+import { CrearUsuario } from "./CrearUsuario.jsx"; 
+import { Usuarios} from "./usuarios.jsx"
 import { DetallesAlumnos } from "./DetallesAlumnos.jsx";
 import { CrearAlumno } from "./CrearAlumno.jsx";
 import { ModificarAlumno } from "./ModificarAlumno.jsx"
@@ -38,7 +39,22 @@ createRoot(document.getElementById("root")).render(
                 </AuthPage>
               }
             />
-
+            <Route
+              path="usuarios"
+              element={
+                <AuthPage>
+                  <Usuarios />
+                </AuthPage>
+              }
+            />
+            <Route
+              path="usuarios/crear"
+              element={
+                <AuthPage>
+                  <CrearUsuario />
+                </AuthPage>
+              }
+            />
              <Route
               path="materias/:id/modificar"
               element={

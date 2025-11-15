@@ -2,6 +2,7 @@ import express from "express";
 import { db } from "./db.js";
 import { validarId, verificarValidaciones } from "./validaciones.js";
 import { body } from "express-validator";
+import { verificarAutenticacion, verificarAutorizacion } from "./auth.js";
 
 const router = express.Router();
 
@@ -32,7 +33,6 @@ router.get("/:id", validarId, verificarValidaciones, async (req, res) => {
 
   res.json({ success: true, data: rows });
 });
-// ver materias todas la materias de un  alumno
 router.get("/:id/materias", validarId, verificarValidaciones, async (req, res) => {
   const id = Number(req.params.id);
   const [rows] = await db.execute(
@@ -59,7 +59,6 @@ router.get("/:id/materias", validarId, verificarValidaciones, async (req, res) =
 });
 
 
-// Buscar alumno
 router.get("/alumnos", async (req, res) => {
   try {
     const buscar = req.query.buscar || "";
@@ -97,7 +96,7 @@ router.get("/alumnos", async (req, res) => {
 
 
 
-// CREAR ALUMNO
+
 
 
 router.post(
@@ -161,7 +160,6 @@ router.post(
 );
 
 
-// MODIFICAR ALUMNO
 router.put(
   "/:id",
   validarId,
@@ -181,13 +179,23 @@ router.put(
   }
 );
 
-// BORRAR ALUMNO
-router.delete("/:id", validarId, verificarValidaciones, async (req, res) => {
+router.delete("/:id", verificarAutenticacion,verificarAutorizacion("admin"), validarId, verificarValidaciones, async (req, res) => {
   const id = Number(req.params.id);
 
-  await db.execute("DELETE FROM alumnos WHERE id_alumno=?", [id]);
+  const [result] = await db.execute(
+    "DELETE FROM alumnos WHERE id_alumno=?",
+    [id]
+  );
 
-  res.json({ success: true });
+  // Si no borró ninguna fila → no existe el alumno
+  if (result.affectedRows === 0) {
+    return res
+      .status(404)
+      .json({ success: false, message: "Alumno no encontrado o no se puede borrar." });
+  }
+
+  res.json({ success: true, message: "Alumno eliminado correctamente." });
 });
+
 
 export default router;

@@ -36,7 +36,9 @@ export function Alumnos() {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        return window.alert("Error al quitar alumno");
+        return window.alert("Error al quitar alumno")
+        
+        ;
       }
 
       await fetchAlumnos();

@@ -10,10 +10,10 @@ GET {{url}}/alumnos
 
 
 ### Consultar por un alumno
-GET {{url}}/alumnos/6
+GET {{url}}/alumnos/1
 
 ### Consultar por materias de alumno
-GET {{url}}/alumnos/5/materias
+GET {{url}}/alumnos/1/materias
 
 ### crear alumno
 POST {{url}}/alumnos
@@ -36,4 +36,4 @@ Content-Type: application/json
 }
 
 ### Quitar  a alumno
-DELETE {{url}}/alumnos/4
+DELETE {{url}}/alumnos/8

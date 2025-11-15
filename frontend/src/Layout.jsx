@@ -22,6 +22,9 @@ export const Layout = () => {
           <li>
             <Link to="/alumnos">Alumnos</Link>
           </li>
+          <li>
+            <Link to="/usuarios">Usuarios</Link>
+          </li>
         </ul>
         <li>
           {isAuthenticated ? (

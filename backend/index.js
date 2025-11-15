@@ -7,6 +7,7 @@ import cursadoRouter from "./cursado.js";
 import authRouter, { authConfig } from "./auth.js";
 import alumnosRouter from "./alumnos.js"
 import materiasRouter from "./materias.js"
+import passport from "passport";
 conectarDB();
 
 const app = express();
@@ -19,7 +20,7 @@ app.use(express.json());
 app.use(cors());
 
 authConfig();
-
+app.use(passport.initialize())
 app.get("/", (req, res) => {
   // Responder con string
   res.send("Hola mundo!");

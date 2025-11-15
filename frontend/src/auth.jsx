@@ -94,7 +94,10 @@ export const AuthPage = ({ children }) => {
 export const AuthRol = ({ rol, children }) => {
   const { roles } = useAuth();
 
-  if (!roles.includes(rol)) {
+  // Si roles es null, lo tratamos como array vacío
+  const userRoles = roles || [];
+
+  if (!userRoles.includes(rol)) {
     return null;
   }
 
